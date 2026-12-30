@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3 mb-3">Find a car for your dates</h1>
+<form class="row g-2 mb-4" method="get" th:action="@{/}">
+  <div class="col-md-3"><input class="form-control" name="q" th:value="${param.q}" placeholder="Brand or model"></div>
+  <div class="col-md-3"><select class="form-select" name="category"><option value="">Any category</option>
+    <option th:each="o : ${ {'Hatchback','Sedan','SUV','MUV','Luxury'} }" th:text="${o}" th:selected="${param.category != null and param.category[0] == o}"></option></select></div>
+  <div class="col-md-3"><select class="form-select" name="fuel"><option value="">Any fuel</option>
+    <option th:each="o : ${ {'Petrol','Diesel','CNG','Electric'} }" th:text="${o}" th:selected="${param.fuel != null and param.fuel[0] == o}"></option></select></div>
+  <div class="col-md-3"><select class="form-select" name="trans"><option value="">Any transmission</option>
+    <option th:each="o : ${ {'Manual','Automatic'} }" th:text="${o}" th:selected="${param.trans != null and param.trans[0] == o}"></option></select></div>
+  <div class="col-md-4"><label class="form-label">Pickup</label><input type="date" class="form-control" name="from" th:value="${param.from}"></div>
+  <div class="col-md-4"><label class="form-label">Return</label><input type="date" class="form-control" name="to" th:value="${param.to}"></div>
+  <div class="col-md-4 align-self-end"><button class="btn btn-primary w-100">Search vehicles</button></div>
+</form>
+<p th:if="${#lists.isEmpty(vehicles)}">No vehicles match. Try other dates or filters.</p>
+<div class="row g-3">
+  <div class="col-md-4" th:each="v : ${vehicles}"><div class="card h-100">
+    <img th:if="${v.imageUrl != null and v.imageUrl != ''}" th:src="${v.imageUrl}" class="car-img" alt="">
+    <div th:unless="${v.imageUrl != null and v.imageUrl != ''}" class="car-img">🚗</div>
+    <div class="card-body">
+      <h2 class="h5" th:text="|${v.brand} ${v.model}|"></h2>
+      <p class="mb-1" th:text="|${v.category}, ${v.fuelType}, ${v.transmission}, ${v.seats} seats|"></p>
+      <p class="mb-2" th:text="|₹${v.pricePerDay} per day. Rating ${v.rating} (${v.totalReviews} reviews)|"></p>
+      <a class="btn btn-outline-primary" th:href="@{/vehicles/{id}(id=${v.id})}">View details</a>
+    </div></div></div>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

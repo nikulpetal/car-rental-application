@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3">Admin dashboard</h1>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body" th:text="|Vehicles: ${vehicleCount}|"></div></div>
+  <div class="col-md-4"><div class="card card-body" th:text="|Users: ${userCount}|"></div></div>
+  <div class="col-md-4"><div class="card card-body" th:text="|Paid revenue: ₹${revenue}|"></div></div>
+</div>
+<div class="table-responsive"><table class="table bg-white">
+  <tr><th>Number</th><th>Customer</th><th>Vehicle</th><th>Dates</th><th>Payment</th><th>Status</th></tr>
+  <tr th:each="b : ${bookings}">
+    <td th:text="${b.bookingNumber}"></td><td th:text="${b.user.username}"></td>
+    <td th:text="|${b.vehicle.brand} ${b.vehicle.model}|"></td><td th:text="|${b.pickupDate} to ${b.returnDate}|"></td>
+    <td th:text="${b.paymentStatus}"></td>
+    <td><span th:if="${b.status == 'CANCELLED' or b.status == 'COMPLETED'}" th:text="${b.status}"></span>
+      <form th:unless="${b.status == 'CANCELLED' or b.status == 'COMPLETED'}" class="d-flex gap-1" method="post" th:action="@{/admin/bookings/{id}/status(id=${b.id})}">
+        <select name="status" class="form-select form-select-sm"><option th:each="s : ${ {'PENDING','CONFIRMED','ACTIVE','COMPLETED','CANCELLED'} }" th:text="${s}" th:selected="${s == b.status}"></option></select>
+        <button class="btn btn-sm btn-primary">Save</button>
+      </form></td>
+  </tr>
+</table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

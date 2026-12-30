@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<div class="col-lg-7 mx-auto card card-body">
+  <h1 class="h4" th:text="|Book ${v.brand} ${v.model}|"></h1>
+  <form method="post" th:action="@{/book/{id}(id=${v.id})}" class="row g-3">
+    <div class="col-6"><label class="form-label">Pickup date</label><input type="date" id="from" name="pickupDate" class="form-control" th:min="${#temporals.createToday()}" required></div>
+    <div class="col-6"><label class="form-label">Return date</label><input type="date" id="to" name="returnDate" class="form-control" th:min="${#temporals.createToday()}" required></div>
+    <div class="col-6"><input name="pickupLocation" class="form-control" placeholder="Pickup location" maxlength="200" required></div>
+    <div class="col-6"><input name="returnLocation" class="form-control" placeholder="Return location" maxlength="200" required></div>
+    <div class="col-12"><textarea name="notes" class="form-control" maxlength="500" placeholder="Notes (optional)"></textarea></div>
+    <p id="total" class="fw-bold" th:attr="data-day=${v.pricePerDay},data-dep=${v.securityDeposit}">Select dates to see the total.</p>
+    <button class="btn btn-primary">Confirm booking</button>
+  </form>
+</div>
+<script>
+const f=document.getElementById('from'),t=document.getElementById('to'),out=document.getElementById('total');
+function calc(){
+  if(!f.value||!t.value)return;
+  const days=Math.max(1,(new Date(t.value)-new Date(f.value))/86400000);
+  out.textContent=t.value<f.value?'Return date must be after pickup.':`Total for ${days} day(s): ₹${days*out.dataset.day+Number(out.dataset.dep)} (includes deposit)`;
+}
+f.onchange=()=>{t.min=f.value;calc()};t.onchange=calc;
+</script>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

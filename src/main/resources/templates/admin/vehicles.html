@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+  <div th:replace="~{fragments :: alerts}"></div>
+  <h1 class="h3" th:text="${form.id == null ? 'Add vehicle' : 'Edit vehicle'}"></h1>
+  <form class="row g-2 card card-body flex-row mb-4" method="post" th:action="@{/admin/vehicles}" th:object="${form}">
+    <input type="hidden" th:field="*{id}">
+    <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}"><div th:each="e : ${#fields.detailedErrors()}" th:text="|${e.fieldName}: ${e.message}|"></div></div>
+    <div class="col-md-3"><label class="form-label">Brand</label><input class="form-control" th:field="*{brand}"></div>
+    <div class="col-md-3"><label class="form-label">Model</label><input class="form-control" th:field="*{model}"></div>
+    <div class="col-md-3"><label class="form-label">Year</label><input class="form-control" th:field="*{year}"></div>
+    <div class="col-md-3"><label class="form-label">Color</label><input class="form-control" th:field="*{color}"></div>
+    <div class="col-md-3"><label class="form-label">License plate</label><input class="form-control" th:field="*{licensePlate}"></div>
+    <div class="col-md-3"><label class="form-label">Seats</label><input class="form-control" th:field="*{seats}"></div>
+    <div class="col-md-3"><label class="form-label">Price per day</label><input class="form-control" th:field="*{pricePerDay}"></div>
+    <div class="col-md-3"><label class="form-label">Price per hour</label><input class="form-control" th:field="*{pricePerHour}"></div>
+    <div class="col-md-3"><label class="form-label">Security deposit</label><input class="form-control" th:field="*{securityDeposit}"></div>
+    <div class="col-md-3"><label class="form-label">Image URL (optional)</label><input class="form-control" th:field="*{imageUrl}"></div>
+    <div class="col-md-3"><label class="form-label">Category</label><select class="form-select" th:field="*{category}"><option value="Hatchback">Hatchback</option><option value="Sedan">Sedan</option><option value="SUV">SUV</option><option value="MUV">MUV</option><option value="Luxury">Luxury</option></select></div>
+    <div class="col-md-3"><label class="form-label">Fuel</label><select class="form-select" th:field="*{fuelType}"><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="CNG">CNG</option><option value="Electric">Electric</option></select></div>
+    <div class="col-md-3"><label class="form-label">Transmission</label><select class="form-select" th:field="*{transmission}"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
+    <div class="col-md-3"><label class="form-label">Status</label><select class="form-select" th:field="*{status}"><option value="AVAILABLE">AVAILABLE</option><option value="MAINTENANCE">MAINTENANCE</option><option value="RETIRED">RETIRED</option></select></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" th:field="*{description}" maxlength="1000"></textarea></div>
+    <div class="col-12"><input type="checkbox" th:field="*{available}"> Available for booking</div>
+    <div class="col-12"><button class="btn btn-primary">Save vehicle</button> <a th:href="@{/admin/vehicles}">Clear</a></div>
+  </form>
+  <div class="table-responsive"><table class="table bg-white">
+    <tr><th>Vehicle</th><th>Plate</th><th>Per day</th><th>Status</th><th></th></tr>
+    <tr th:each="v : ${vehicles}">
+      <td th:text="|${v.brand} ${v.model}|"></td><td><span class="plate" th:text="${v.licensePlate}"></span></td>
+      <td th:text="|₹${v.pricePerDay}|"></td><td th:text="${v.status}"></td>
+      <td class="d-flex gap-1"><a class="btn btn-sm btn-outline-primary" th:href="@{/admin/vehicles(edit=${v.id})}">Edit</a>
+        <form method="post" th:action="@{/admin/vehicles/{id}/delete(id=${v.id})}" onsubmit="return confirm('Delete this vehicle?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+    </tr>
+  </table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

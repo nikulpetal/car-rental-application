@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3">My bookings</h1>
+<p th:if="${#lists.isEmpty(bookings)}">No bookings yet. Pick a car from the Vehicles page.</p>
+<div class="table-responsive"><table class="table bg-white" th:unless="${#lists.isEmpty(bookings)}">
+  <tr><th>Number</th><th>Vehicle</th><th>Dates</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr>
+  <tr th:each="b : ${bookings}">
+    <td th:text="${b.bookingNumber}"></td><td th:text="|${b.vehicle.brand} ${b.vehicle.model}|"></td>
+    <td th:text="|${b.pickupDate} to ${b.returnDate}|"></td><td th:text="|₹${b.totalAmount}|"></td>
+    <td th:text="${b.status}"></td><td th:text="${b.paymentStatus}"></td>
+    <td class="d-flex gap-1">
+      <a th:if="${b.status == 'PENDING'}" class="btn btn-sm btn-success" th:href="@{/bookings/{id}/pay(id=${b.id})}">Pay</a>
+      <a th:if="${b.payment != null}" class="btn btn-sm btn-outline-primary" th:href="@{/bookings/{id}/receipt(id=${b.id})}">Receipt</a>
+      <form th:if="${(b.status == 'PENDING' or b.status == 'CONFIRMED') and !b.pickupDate.isBefore(#temporals.createToday())}" method="post" th:action="@{/bookings/{id}/cancel(id=${b.id})}" onsubmit="return confirm('Cancel this booking?')"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>
+    </td></tr>
+</table></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+body{background:#f3f6f8;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+.navbar,footer{background:#12343b;color:#fff}
+.plate{display:inline-block;border:2px solid #222;border-radius:4px;background:#ffd23f;padding:0 .5rem;font-weight:700}
+.car-img{height:180px;width:100%;object-fit:cover;background:#dbe5e8;display:flex;align-items:center;justify-content:center;font-size:3rem}
+@media print{.navbar,footer,.no-print{display:none!important}}

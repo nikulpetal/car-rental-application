@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<div class="col-md-6 mx-auto card card-body">
+  <h1 class="h4">Checkout (simulated)</h1>
+  <p th:text="|${b.bookingNumber}: ${b.vehicle.brand} ${b.vehicle.model}, ${b.pickupDate} to ${b.returnDate}|"></p>
+  <p class="h3" th:text="|₹${b.totalAmount}|"></p>
+  <p class="text-muted">Demo only. No real money is charged and no card details are needed.</p>
+  <form method="post" th:action="@{/bookings/{id}/pay(id=${b.id})}">
+    <select name="method" class="form-select mb-3"><option value="RAZORPAY">Razorpay (simulated)</option><option value="STRIPE">Stripe (simulated)</option></select>
+    <button class="btn btn-success w-100">Pay now</button>
+  </form>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

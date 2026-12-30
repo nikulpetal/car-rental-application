@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<div class="col-md-8 mx-auto card card-body">
+  <h1 class="h4">Invoice / Receipt</h1>
+  <table class="table">
+    <tr><th>Booking</th><td th:text="${b.bookingNumber}"></td></tr>
+    <tr><th>Customer</th><td th:text="|${b.user.firstName} ${b.user.lastName} (${b.user.email})|"></td></tr>
+    <tr><th>Vehicle</th><td th:text="|${b.vehicle.brand} ${b.vehicle.model}, ${b.vehicle.licensePlate}|"></td></tr>
+    <tr><th>Dates</th><td th:text="|${b.pickupDate} to ${b.returnDate}|"></td></tr>
+    <tr><th>Payment ID</th><td th:text="${b.payment.paymentId}"></td></tr>
+    <tr><th>Transaction ID</th><td th:text="${b.payment.transactionId}"></td></tr>
+    <tr><th>Method</th><td th:text="${b.payment.paymentMethod}"></td></tr>
+    <tr><th>Status</th><td th:text="${b.payment.status}"></td></tr>
+    <tr><th>Paid at</th><td th:text="${#temporals.format(b.payment.paidAt,'dd-MM-yyyy HH:mm')}"></td></tr>
+    <tr><th>Amount</th><td th:text="|${b.payment.currency} ${b.payment.amount}|"></td></tr>
+  </table>
+  <button class="btn btn-primary no-print" onclick="window.print()">Print receipt</button>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
